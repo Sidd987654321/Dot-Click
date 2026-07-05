@@ -28,15 +28,13 @@ function App() {
 
   function undo() {
     if (circles.length === 0) return;
-    const last = circles[circles.length - 1];
-    setRedoCircles([...redoCircles, last]);
+    setRedoCircles([...redoCircles, circles[circles.length - 1]]);
     setCircles(circles.slice(0, -1));
   }
 
   function redo() {
     if (redoCircles.length === 0) return;
-    const last = redoCircles[redoCircles.length - 1];
-    setCircles([...circles, last]);
+    setCircles([...circles, redoCircles[redoCircles.length - 1]]);
     setRedoCircles(redoCircles.slice(0, -1));
   }
 
